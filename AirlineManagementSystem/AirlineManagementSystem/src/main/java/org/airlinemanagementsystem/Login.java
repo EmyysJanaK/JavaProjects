@@ -2,7 +2,9 @@ package org.airlinemanagementsystem;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.ResultSet;
 
 public class Login extends JFrame implements ActionListener {
 
@@ -49,6 +51,33 @@ public class Login extends JFrame implements ActionListener {
         setLocation(600,250);
         setVisible(true);
 
+    }
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == submit) {
+            String username = tfusername.getText();
+            String password = tfpassword.getText();
+
+            try {
+                Conn conn = new Conn();
+                String query = "select * from login where username = '"+username+"' and password = '"+password+"'";
+                ResultSet resultSet = conn.statement.executeQuery(query);
+
+                if (resultSet.next()) {
+                    new Home();
+                    setVisible(false);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Invalid Username or Password");
+                    setVisible(false);
+                }
+            } catch (Exception e1) {
+                e1.printStackTrace();
+            }
+        } else if (e.getSource() == close) {
+            setVisible(false);
+        } else if (e.getSource() == reset) {
+            tfusername.setText("");
+            tfpassword.setText("");
+        }
     }
 
     public static void main(String[] args) {
