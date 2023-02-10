@@ -3,7 +3,7 @@ package org.airlinemanagementsystem;
 import javax.swing.*;
 import java.awt.*;
 import java.sql.ResultSet;
-import net.proteanit.sql.DbUtils;
+//import net.proteanit.sql.DbUtils;
 
 public class FlightInfo extends JFrame {
 
@@ -20,7 +20,7 @@ public class FlightInfo extends JFrame {
         try {
             Conn conn = new Conn();
             ResultSet resultSet = conn.statement.executeQuery("select * from flights");
-            table.setModel(DbUtils.resultSetToTableModel(resultSet));
+//            table.setModel(DbUtils.resultSetToTableModel(resultSet));
         } catch (Exception e) {
             e.printStackTrace();
         }
