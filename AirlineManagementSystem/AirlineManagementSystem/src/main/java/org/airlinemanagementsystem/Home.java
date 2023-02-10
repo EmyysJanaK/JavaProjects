@@ -2,6 +2,7 @@ package org.airlinemanagementsystem;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class Home extends JFrame implements ActionListener {
@@ -60,5 +61,27 @@ public class Home extends JFrame implements ActionListener {
         setVisible(true);
     }
 
+    public void actionPerformed(ActionEvent actionEvent) {
+        String text = actionEvent.getActionCommand();
+
+        switch (text) {
+            case "Add Customer Details" :
+                new AddCustomer();
+                break;
+            case  "Book Flight" :
+                new BookFlight();
+                break;
+            case  "Journey Details" :
+                new JourneyDetails();
+                break;
+            case  "Flight Details" :
+                new FlightInfo();
+                break;
+            case  "Cancel Ticket" :
+                new Cancel();
+                break;
+
+        }
+    }
 
 }
