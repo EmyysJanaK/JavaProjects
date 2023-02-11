@@ -2,9 +2,11 @@ package org.airlinemanagementsystem;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.ResultSet;
 
-public class BoardingPass extends JFrame implements ActionListener {
+public class BoardingPass extends JFrame implements ActionListener{
 
     JTextField tfpnr;
     JLabel tfname, tfnationality, lblsrc, lbldest, labelfname, labelfcode, labeldate;
@@ -114,4 +116,35 @@ public class BoardingPass extends JFrame implements ActionListener {
         setSize(1000, 450);
         setLocation(300, 150);
         setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent ae) {
+        String pnr = tfpnr.getText();
+
+        try {
+            Conn conn = new Conn();
+
+            String query = "select * from reservation where PNR = '"+pnr+"'";
+
+            ResultSet rs = conn.statement.executeQuery(query);
+
+            if (rs.next()) {
+                tfname.setText(rs.getString("name"));
+                tfnationality.setText(rs.getString("nationality"));
+                lblsrc.setText(rs.getString("src"));
+                lbldest.setText(rs.getString("des"));
+                labelfname.setText(rs.getString("flightname"));
+                labelfcode.setText(rs.getString("flightcode"));
+                labeldate.setText(rs.getString("ddate"));
+            } else {
+                JOptionPane.showMessageDialog(null, "Please enter correct PNR");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+        new BoardingPass();
+    }
 }
