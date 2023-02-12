@@ -2,6 +2,7 @@ package org.airlinemanagementsystem;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class AddCustomer extends JFrame implements ActionListener {
@@ -98,5 +99,31 @@ public class AddCustomer extends JFrame implements ActionListener {
         setSize(900, 600);
         setLocation(300, 150);
         setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent actionEvent) {
+        String name = tfname.getText();
+        String phone = tfphone.getText();
+        String aadhar = tfaadhar.getText();
+        String nationality = tfnationality.getText();
+        String address = tfaddress.getText();
+        String gender = null;
+
+        if (rbmale.isSelected()) {
+            gender = "Male";
+        } else if (rbfemale.isSelected()) {
+            gender = "Female";
+        } else {
+            gender = "Other";
+        }
+
+        try{
+            Conn conn = new Conn();
+            String query = "insert into passenger values('"+name+"', '"+nationality+"', '"+phone+"', '"+address+"', '"+aadhar+"', '"+gender+"')";
+            conn.statement.execute(query);
+            JOptionPane.showMessageDialog(null, "Customer Added Successfully");
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
     }
 }
