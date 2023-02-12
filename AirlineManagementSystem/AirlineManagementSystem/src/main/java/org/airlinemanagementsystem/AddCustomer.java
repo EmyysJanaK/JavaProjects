@@ -126,5 +126,6 @@ public class AddCustomer extends JFrame implements ActionListener {
             e.printStackTrace();
         }
 
+
     }
 }
