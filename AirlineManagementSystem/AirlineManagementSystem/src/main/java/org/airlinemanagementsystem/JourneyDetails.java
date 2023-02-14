@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.sql.*;
 import java.awt.event.*;
-import net.proteanit.sql.DbUtils;
+//import net.proteanit.sql.DbUtils;
 
 public class JourneyDetails extends JFrame implements ActionListener{
     JTable table;
@@ -44,7 +44,20 @@ public class JourneyDetails extends JFrame implements ActionListener{
         setVisible(true);
     }
 
-    public void actionPerformed(ActionEvent e) {}
+    public void actionPerformed(ActionEvent actionEvent) {
+        try {
+            Conn conn = new Conn();
+            ResultSet rs = conn.statement.executeQuery("select * from reservation where PNR = '"+pnr.getText()+"'");
+
+            if (!rs.isBeforeFirst()) {
+                JOptionPane.showMessageDialog(null, "No Information Found");
+                return;
+            }
+//            table.setModel(DbUtils.resultSetToTableModel(rs));
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
+    }
 
     public static void main(String[] args) {
         new JourneyDetails();
