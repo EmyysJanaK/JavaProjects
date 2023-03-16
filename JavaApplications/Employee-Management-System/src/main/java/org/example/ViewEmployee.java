@@ -71,5 +71,6 @@ public class ViewEmployee extends JFrame implements ActionListener {
         setSize(900, 700);
         setLocation(300, 100);
         setVisible(true);
+
     }
 }
