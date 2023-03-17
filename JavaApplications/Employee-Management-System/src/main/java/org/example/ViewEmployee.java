@@ -27,7 +27,7 @@ public class ViewEmployee extends JFrame implements ActionListener {
         try {
             Connection c = new Connection();
             ResultSet rs = c.stmt.executeQuery("select * from employee");
-            while(rs.next()) {
+            while (rs.next()) {
                 cemployeeId.add(rs.getString("empId"));
             }
         } catch (Exception e) {
@@ -37,8 +37,8 @@ public class ViewEmployee extends JFrame implements ActionListener {
         table = new JTable();
 
         try {
-            Conn c = new Conn();
-            ResultSet rs = c.s.executeQuery("select * from employee");
+            Connection c = new Connection();
+            ResultSet rs = c.stmt.executeQuery("select * from employee");
             table.setModel(DbUtils.resultSetToTableModel(rs));
         } catch (Exception e) {
             e.printStackTrace();
@@ -72,3 +72,4 @@ public class ViewEmployee extends JFrame implements ActionListener {
         setLocation(300, 100);
         setVisible(true);
     }
+}
