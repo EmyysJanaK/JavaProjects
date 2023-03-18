@@ -35,6 +35,7 @@ public class ViewEmployee extends JFrame implements ActionListener {
             }
         } catch (Exception e) {
             e.printStackTrace();
+
         }
 
         table = new JTable();
