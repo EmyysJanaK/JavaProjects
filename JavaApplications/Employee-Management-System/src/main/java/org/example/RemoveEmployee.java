@@ -2,6 +2,7 @@ package org.example;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class RemoveEmployee extends JFrame implements ActionListener {
@@ -42,5 +43,23 @@ public class RemoveEmployee extends JFrame implements ActionListener {
 
         setSize(800, 400);
         setLocationRelativeTo(null);
+    }
+
+    public void actionPerformed(ActionEvent ae) {
+        if (ae.getSource() == delete) {
+            try {
+                Connection c = new Connection();
+                String query = "delete from employee where empId = '"+cemployee.getSelectedItem()+"'";
+                c.stmt.executeUpdate(query);
+                JOptionPane.showMessageDialog(null, "Employee Information Deleted Sucessfully");
+                setVisible(false);
+                new Home();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else {
+            setVisible(false);
+            new Home();
+        }
     }
 }
