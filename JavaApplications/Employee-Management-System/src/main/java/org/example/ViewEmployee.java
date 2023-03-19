@@ -2,6 +2,7 @@ package org.example;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.ResultSet;
 
@@ -72,5 +73,34 @@ public class ViewEmployee extends JFrame implements ActionListener {
         setLocation(300, 100);
         setVisible(true);
 
+    }
+
+    public void actionPerformed(ActionEvent ae) {
+        if (ae.getSource() == search) {
+            String query = "select * from employee where empId = '"+cemployeeId.getSelectedItem()+"'";
+            try {
+                Connection c = new Connection();
+                ResultSet rs = c.stmt.executeQuery(query);
+                table.setModel(DbUtils.resultSetToTableModel(rs));
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else if (ae.getSource() == print) {
+            try {
+                table.print();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else if (ae.getSource() == update) {
+            setVisible(false);
+            new UpdateEmployee(cemployeeId.getSelectedItem());
+        } else {
+            setVisible(false);
+            new Home();
+        }
+    }
+
+    public static void main(String[] args) {
+        new ViewEmployee();
     }
 }
