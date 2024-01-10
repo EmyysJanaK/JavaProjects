@@ -2,6 +2,7 @@ package ChatApp.server;
 
 import java.util.*;
 import java.io.*;
+import java.net.Socket;
 import java.net.ServerSocket;;
 
 public class ChatServer {
@@ -12,5 +13,7 @@ public class ChatServer {
 
         ServerSocket serverSocket = new ServerSocket();
         System.out.println("Chat server started...");
-    }
-}
+    
+
+    
+
