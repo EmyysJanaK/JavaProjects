@@ -13,7 +13,12 @@ public class ChatServer {
 
         ServerSocket serverSocket = new ServerSocket();
         System.out.println("Chat server started...");
-    
+        
+        while(true) {
+            Socket socket = serverSocket.accept();
+        }
+    }
+}
 
     
 
