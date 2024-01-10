@@ -1,9 +1,16 @@
 package ChatApp.server;
 
 import java.util.*;
-import java.io.*;;
+import java.io.*;
+import java.net.ServerSocket;;
 
 public class ChatServer {
 
     private static Set<ClientHandler> clients = new HashSet<>();
+
+    public static void main(String[] args) throws IOException {
+
+        ServerSocket serverSocket = new ServerSocket();
+        System.out.println("Chat server started...");
+    }
 }
