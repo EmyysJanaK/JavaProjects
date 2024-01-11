@@ -20,6 +20,7 @@ public class ChatServer {
             System.out.println("New client connected: " + socket.getInetAddress());
 
             ClientHandler clientHandler = new ClientHandler(socket, clients);
+            clients.add(clientHandler);
         }
     }
 }
