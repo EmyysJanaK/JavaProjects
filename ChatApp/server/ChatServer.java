@@ -3,7 +3,8 @@ package ChatApp.server;
 import java.util.*;
 import java.io.*;
 import java.net.Socket;
-import java.net.ServerSocket;;
+import java.net.ServerSocket;
+
 
 public class ChatServer {
 
@@ -16,6 +17,9 @@ public class ChatServer {
         
         while(true) {
             Socket socket = serverSocket.accept();
+            System.out.println("New client connected: " + socket.getInetAddress());
+
+            ClientHandler clientHandler = new ClientHandler(socket, clients);
         }
     }
 }
