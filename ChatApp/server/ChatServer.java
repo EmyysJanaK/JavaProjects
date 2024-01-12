@@ -21,6 +21,8 @@ public class ChatServer {
 
             ClientHandler clientHandler = new ClientHandler(socket, clients);
             clients.add(clientHandler);
+
+            new Thread(clientHandler).start();
         }
     }
 }
