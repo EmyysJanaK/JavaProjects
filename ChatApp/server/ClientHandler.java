@@ -1,6 +1,7 @@
 package ChatApp.server;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.Buffer;
 
@@ -10,6 +11,13 @@ public class ClientHandler implements Runnable {
     private BufferedReader in;
     private PrintWriter out;
     private Set<ClientHandler> clients;
+
+    public ClientHandler(Socket socket, Set<ClientHandler> clients) throws IOException {
+        this.socket = socket;
+        this.clients = clients;
+        in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+        out = new PrintWriter(socket.getOutputStream(), true);
+    }
     
 
     
