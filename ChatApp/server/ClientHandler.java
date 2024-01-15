@@ -37,6 +37,8 @@ public class ClientHandler implements Runnable {
                     }
                 }
             }
+        } catch (IOException e) {
+            return ;
         }
     }
 
