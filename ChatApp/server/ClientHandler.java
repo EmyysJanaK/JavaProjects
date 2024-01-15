@@ -26,6 +26,19 @@ public class ClientHandler implements Runnable {
         out = new PrintWriter(socket.getOutputStream(), true);
     }
     
+    public void run() {
+        String message;
+        try {
+            while((message = in.readLine()) != null) {
+                System.out.println("Received: " + message);
+                for(ClientHandler client : clients) {
+                    if(client != this) {
+                        client.out.println(message);
+                    }
+                }
+            }
+        }
+    }
 
     
 }
