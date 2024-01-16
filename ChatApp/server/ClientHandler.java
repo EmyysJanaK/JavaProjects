@@ -38,8 +38,8 @@ public class ClientHandler implements Runnable {
                 }
             }
         } catch (IOException e) {
-            return ;
-        }
+            System.out.println("Error in client handler: " + e.getMessage());
+        } 
     }
 
     
