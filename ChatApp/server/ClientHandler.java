@@ -39,7 +39,14 @@ public class ClientHandler implements Runnable {
             }
         } catch (IOException e) {
             System.out.println("Error in client handler: " + e.getMessage());
-        } 
+        } finally {
+            try {
+                clients.remove(this);
+                socket.close();
+            } catch (IOException e) {
+                System.out.println("Error closing socket: " + e.getMessage());
+            }
+        }
     }
 
     
