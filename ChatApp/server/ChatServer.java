@@ -24,7 +24,9 @@ public class ChatServer {
             clients.add(clientHandler);
 
             new Thread(clientHandler).start();
+            serverSocket.close();
         }
+        
     }
 }
 
