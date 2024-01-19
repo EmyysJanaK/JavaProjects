@@ -3,7 +3,10 @@ package ChatApp.client;
 import java.io.BufferedReader;
 import java.nio.Buffer;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -19,5 +22,14 @@ public class ChatClient {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(400, 300);
         frame.setVisible(true);
+
+        JTextArea textArea = new JTextArea(20, 50);
+        textArea.setEditable(false);
+        frame.add(textArea);
+
+        JTextArea input = new JTextField(40);
+        JButton sendButton = new JButton("Send");
+        
+
     }
 }
