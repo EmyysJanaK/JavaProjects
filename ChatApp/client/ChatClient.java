@@ -27,9 +27,9 @@ public class ChatClient {
         textArea.setEditable(false);
         frame.add(textArea);
 
-        JTextArea input = new JTextField(40);
+        JTextField input = new JTextField(40);
         JButton sendButton = new JButton("Send");
-        
+
 
     }
 }
