@@ -10,9 +10,12 @@ import javax.swing.JPanel;
 import javax.swing.JScrollBar;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.net.Socket;
 
 public class ChatClient {
     
@@ -43,6 +46,38 @@ public class ChatClient {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
 
+        try {
+            Socket socket = new Socket("localhost", 12345);
+            in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            out = new PrintWriter(socket.getOutputStream(), true);
 
+            // Sending message
+            sendButton.addActionListener(e -> {
+                out.println(input.getText());
+                textArea.append("Me: " + input.getText() + "\n");
+                input.setText("");
+            });
+
+            // Receiving messages
+            new Thread(() -> {
+                String line;
+                try {
+                    while ((line = in.readLine()) != null) {
+                        textArea.append("Friend: " + line + "\n");
+                    }
+                } catch (IOException ex) {
+                    textArea.append("Disconnected from server.\n");
+                }
+            }).start();
+
+        } catch (IOException e) {
+            textArea.setText("Unable to connect to server.\n");
+        }
     }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(ChatClient::new);
+    }
+
+    
 }
