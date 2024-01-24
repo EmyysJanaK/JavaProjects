@@ -76,7 +76,13 @@ public class ChatClient {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(ChatClient::new);
+        SwingUtilities.invokeLater(() -> {
+            try {
+                new ChatClient();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
     }
 
     
