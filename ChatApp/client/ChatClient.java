@@ -2,7 +2,7 @@ package ChatApp.client;
 
 import java.awt.BorderLayout;
 import java.io.BufferedReader;
-import java.nio.Buffer;
+
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
