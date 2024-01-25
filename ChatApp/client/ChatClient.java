@@ -70,6 +70,8 @@ public class ChatClient {
                 }
             }).start();
 
+            // socket.close();
+
         } catch (IOException e) {
             textArea.setText("Unable to connect to server.\n");
         }
