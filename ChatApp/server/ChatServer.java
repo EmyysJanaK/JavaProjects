@@ -13,7 +13,7 @@ public class ChatServer {
 
     public static void main(String[] args) throws IOException {
 
-        ServerSocket serverSocket = new ServerSocket();
+        ServerSocket serverSocket = new ServerSocket(12345);
         System.out.println("Chat server started...");
         
         while(true) {
