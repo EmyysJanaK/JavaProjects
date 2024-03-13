@@ -16,6 +16,40 @@ public class Car {
     }
 
     //Methods(Behavior)
+    public void start() {
+        System.out.println("The car is starting.");
+    }
+    public void stop() {
+        System.out.println("The car is stopping.");
+    }
+    public void displayInfo() {
+        System.out.println("Car Brand: " + brand);
+        System.out.println("Car Model: " + model);
+        System.out.println("Car Year: " + year);
+        System.out.println("Car Price: $" + price);
+    }
+    // Getters and Setters
+    public String getBrand() {
+        return brand;
+    }
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+    public String getModel() {
+        return model;
+    }   
+    public void setModel(String model) {
+        this.model = model;
+    }
+    public int getYear() {
+        return year;
+    }
+    public void setYear(int year) {
+        this.year = year;
+    }
+    public double getPrice() {
+        return price;
+    }
 
 
     
