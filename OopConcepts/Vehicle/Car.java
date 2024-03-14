@@ -53,25 +53,25 @@ public class Car {
     public void setPrice(double price) {
         this.price = price;
     }
-    @Override
-    public String toString() {
-        return "Car{" +
-                "brand='" + brand + '\'' +
-                ", model='" + model + '\'' +
-                ", year=" + year +
-                ", price=" + price +
-                '}';
-    }
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        Car car = (Car) obj;
-        return year == car.year &&
-                Double.compare(car.price, price) == 0 &&
-                brand.equals(car.brand) &&
-                model.equals(car.model);
-    }
+    // @Override
+    // public String toString() {
+    //     return "Car{" +
+    //             "brand='" + brand + '\'' +
+    //             ", model='" + model + '\'' +
+    //             ", year=" + year +
+    //             ", price=" + price +
+    //             '}';
+    // }
+    // @Override
+    // public boolean equals(Object obj) {
+    //     if (this == obj) return true;
+    //     if (obj == null || getClass() != obj.getClass()) return false;
+    //     Car car = (Car) obj;
+    //     return year == car.year &&
+    //             Double.compare(car.price, price) == 0 &&
+    //             brand.equals(car.brand) &&
+    //             model.equals(car.model);
+    // }
 
 
     
