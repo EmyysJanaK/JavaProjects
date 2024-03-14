@@ -5,5 +5,6 @@ public class Main {
         Car benz = new Car("Mercedes", "C-Class", 2022, 45000.00);
         benz.displayInfo();
         benz.start();
+        benz.stop();
     }
 }
