@@ -18,9 +18,5 @@ public class HuffmanNode implements Comparable<HuffmanNode> {
 
     public boolean isLeaf() {
         return left == null && right == null;
-    }
-
-
- 
-    
+    }    
 }
