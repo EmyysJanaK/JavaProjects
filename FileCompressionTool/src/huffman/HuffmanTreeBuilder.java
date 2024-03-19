@@ -24,6 +24,6 @@ public class HuffmanTreeBuilder {
             merged.right = right;
             priorityQueue.add(merged);
         }
-        return null;
+        return priorityQueue.poll(); //root of the Huffmantree
     }
 }
