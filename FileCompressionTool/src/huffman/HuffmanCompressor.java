@@ -32,6 +32,13 @@ public class HuffmanCompressor {
             // Write the frequency map and Huffman codes to the output file
             // out.writeObject(frequencyMap);
             out.writeObject(huffmanCodes);
+
+            StringBuilder encoded = new StringBuilder();
+            for (char c : content.toCharArray()) {
+                encoded.append(huffmanCodes.get(c));
+            }
+
+            out.writeUTF(encoded.toString());
         }
 
         // Step 4: Encode the input string using Huffman Codes
