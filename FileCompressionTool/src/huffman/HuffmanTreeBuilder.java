@@ -26,4 +26,15 @@ public class HuffmanTreeBuilder {
         }
         return priorityQueue.poll(); //root of the Huffmantree
     }
+
+    public static void Generator(HuffmanNode root, String code, Map<Character, String> huffmanCodes) {
+        if (root == null) {
+            return;
+        }
+        if (root.isLeaf()) {
+            huffmanCodes.put(root.character, code);
+        }
+        Generator(root.left, code + "0", huffmanCodes);
+        Generator(root.right, code + "1", huffmanCodes);
+    }
 }
