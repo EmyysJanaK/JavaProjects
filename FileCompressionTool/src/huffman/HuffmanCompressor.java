@@ -41,14 +41,6 @@ public class HuffmanCompressor {
             out.writeUTF(encoded.toString());
         }
 
-        // Step 4: Encode the input string using Huffman Codes
-        StringBuilder encodedString = new StringBuilder();
-        for (char c : input.toCharArray()) {
-            encodedString.append(huffmanCodes.get(c));
-        }
-
-        // Output the encoded string and the Huffman codes
-        System.out.println("Encoded String: " + encodedString);
-        System.out.println("Huffman Codes: " + huffmanCodes);
+        
     }
 }
