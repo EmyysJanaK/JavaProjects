@@ -38,8 +38,6 @@ public class HuffmanCompressor {
             }
 
             out.writeUTF(encoded.toString());
-        }
-
-        
+        }   
     }
 }
