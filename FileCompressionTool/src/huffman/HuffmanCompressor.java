@@ -1,8 +1,10 @@
 package FileCompressionTool.src.huffman;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.HashMap;
 import java.util.Map;
@@ -39,5 +41,35 @@ public class HuffmanCompressor {
 
             out.writeUTF(encoded.toString());
         }   
+    }
+
+    public void decompress(File inputFile, File outputFile) throws IOException, ClassNotFoundException {
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(inputFile))) {
+
+            // Read the Huffman codes from the input file
+            Map<Character, String> huffmanCodes = (Map<Character, String>) in.readObject();
+            
+            for(var entry : huffmanCodes.entrySet()) {
+                System.out.println("Character: " + entry.getKey() + ", Code: " + entry.getValue());
+            }
+            String encodedContent = in.readUTF();
+
+            StringBuilder decodedContent = new StringBuilder();
+            StringBuilder currentCode = new StringBuilder();
+
+            for (char bit : encodedContent.toCharArray()) {
+                currentCode.append(bit);
+                for (Map.Entry<Character, String> entry : huffmanCodes.entrySet()) {
+                    if (entry.getValue().equals(currentCode.toString())) {
+                        decodedContent.append(entry.getKey());
+                        currentCode.setLength(0); // Reset current code
+                        break;
+                    }
+                }
+            }
+
+            // Write the decoded content to the output file
+            java.nio.file.Files.write(outputFile.toPath(), decodedContent.toString().getBytes());
+        }
     }
 }
