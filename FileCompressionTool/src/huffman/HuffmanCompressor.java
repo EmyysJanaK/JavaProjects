@@ -48,7 +48,7 @@ public class HuffmanCompressor {
 
             // Read the Huffman codes from the input file
             Map<Character, String> huffmanCodes = (Map<Character, String>) in.readObject();
-            
+
             for(var entry : huffmanCodes.entrySet()) {
                 System.out.println("Character: " + entry.getKey() + ", Code: " + entry.getValue());
             }
