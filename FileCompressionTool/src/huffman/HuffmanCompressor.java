@@ -68,6 +68,7 @@ public class HuffmanCompressor {
                 }
             }
 
+            
             // Write the decoded content to the output file
             java.nio.file.Files.write(outputFile.toPath(), decodedContent.toString().getBytes());
         }
