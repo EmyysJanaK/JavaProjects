@@ -23,5 +23,15 @@ public class AuthService {
         return hexString.toString();
     }
 
-    
+    public User login(String username, String password) throws Exception {
+        User user = userStore.getUser(username);
+        if (user != null && user.getPassword().equals(hashPassword(password))) {
+            return user;
+        } else {
+            throw new Exception("Invalid username or password");
+        }
+    }
+
+
+
 }
