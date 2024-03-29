@@ -32,6 +32,14 @@ public class AuthService {
         }
     }
 
+    public void register(String username, String password, String role) throws Exception {
+        if (userStore.userExists(username)) {
+            throw new Exception("Username already exists");
+        }
+        String hashedPassword = hashPassword(password);
+        User newUser = new User(username, hashedPassword, role);
+        userStore.addUser(newUser);
+    }
 
 
 }
