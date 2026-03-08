@@ -16,6 +16,6 @@ class Wrapper{
         // 2. Unboxing
         char charPrimitive = charObj;
         int numPrimitive = numbers.get(0);
-        System.out.println(numPrimitive);
+        System.out.println(numPrimitive + charObj.hashCode());
     }
 }
